@@ -2,11 +2,7 @@ name: CI
 
 on:
   push:
-    branches:
-      - master
-      - release/**
-
-  pull_request:
+    branches: ["hardci300-*"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
@@ -24,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install uv
-        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: 3.14
 
@@ -34,11 +30,14 @@ jobs:
       - name: Ruff format
         run: uv run ruff format --check tests sentry_sdk
 
+      - name: Typos
+        run: uv run typos --hidden
+
       - name: Find raise from None
         run: uv run python scripts/find_raise_from_none.py
 
       - name: Mypy
-        run: uv run --group typing mypy sentry_sdk
+        run: uv run --group typing mypy sentry_sdk tests
 
   build_lambda_layer:
     name: Build Package
@@ -48,7 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install uv
-        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: 3.14
       - name: Build Packages
@@ -73,7 +72,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install uv
-        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: 3.14
 
