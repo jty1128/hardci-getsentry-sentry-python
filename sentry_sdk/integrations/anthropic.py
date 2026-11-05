@@ -69,7 +69,6 @@ try:
 except ImportError:
     ThinkingBlock = None  # type: ignore[assignment,misc]
 
-
 if TYPE_CHECKING:
     from typing import (
         Any,
@@ -390,7 +389,7 @@ def _collect_ai_data(
             elif event.type == "content_block_delta" and content_blocks:
                 block = content_blocks[-1]
                 if block["type"] == "thinking":
-                    block["thinking"] += event.delta.thinking
+                    block["thinking"] += event.delta.thinking  # type: ignore[union-attr]
                 else:
                     chunk = getattr(event.delta, "text", None) or getattr(
                         event.delta, "partial_json", None
