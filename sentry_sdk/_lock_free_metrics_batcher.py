@@ -221,7 +221,7 @@ class LockFreeMetricsBatcher:
             envelope.add_item(self._to_envelope_item(items))
             self._capture_func(envelope)
 
-        for count in sampled_out.values():
+        for _, count in sampled_out:
             self._record_lost_func(
                 reason="sample_rate",
                 data_category=self.CLIENT_REPORT_TYPE,
